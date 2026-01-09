@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Test Login', async ({ page }) => {
   await page.goto('https://practice.qabrains.com/');
-  await page.getByRole('textbox', { name: 'Email*' }).click();
   await page.getByRole('textbox', { name: 'Email*' }).fill('qa_testers@qabrains.com');
-  await page.getByRole('textbox', { name: 'Password*' }).click();
   await page.getByRole('textbox', { name: 'Password*' }).fill('Password123');
   await page.getByRole('button', { name: 'Login' }).click();
   await expect(page.locator('#success-msg')).toContainText('Login Successful');
@@ -17,17 +15,12 @@ test('Test Registration', async ({ page }) => {
   await page.goto('https://practice.qabrains.com/');
   await page.getByText('Registration').click();
   await expect(page.getByRole('heading', { name: 'User Authentication' })).toBeVisible();
-  await page.getByRole('textbox', { name: 'Name*' }).click();
   await page.getByRole('textbox', { name: 'Name*' }).fill('Carly');
-  await page.getByRole('textbox', { name: 'Name*' }).click();
   await page.getByRole('textbox', { name: 'Name*' }).fill('Carly Scott');
   await page.getByLabel('Select Country*').selectOption('Australia');
   await page.getByLabel('Account Type*').selectOption('Government Job');
-  await page.getByRole('textbox', { name: 'Email*' }).click();
   await page.getByRole('textbox', { name: 'Email*' }).fill('test@gmail.com');
-  await page.getByRole('textbox', { name: 'Password*', exact: true }).click();
   await page.getByRole('textbox', { name: 'Password*', exact: true }).fill('Password123');
-  await page.getByRole('textbox', { name: 'Confirm Password*' }).click();
   await page.getByRole('textbox', { name: 'Confirm Password*' }).fill('Password123');
   await page.getByRole('button').nth(1).click();
   await page.getByRole('button', { name: 'Signup' }).click();
@@ -39,10 +32,8 @@ test('Test Form Submission', async ({ page }) => {
   await page.goto('https://practice.qabrains.com/');
   await page.getByText('Form Submission').click();
   await page.getByRole('textbox', { name: 'Name*' }).fill('Sandra Smith');
-  await page.getByRole('textbox', { name: 'Email*' }).click();
   await page.getByRole('textbox', { name: 'Email*' }).fill('sandas@gmail.com');
-  await page.getByRole('textbox', { name: 'Contact Number*' }).click();
-  await page.getByRole('textbox', { name: 'Contact Number*' }).fill('0488995566');
+  await page.getByRole('textbox', { name: 'Contact Number*' }).fill('04895623148');
   await page.getByRole('textbox', { name: 'Date' }).fill('2025-08-09');
   await page.getByRole('button', { name: 'Upload File*' }).click();
   await page.getByRole('button', { name: 'Upload File*' }).setInputFiles('Annotations.jpg');
@@ -50,9 +41,6 @@ test('Test Form Submission', async ({ page }) => {
   await page.getByRole('checkbox', { name: 'Sandwich' }).check();
   await page.getByLabel('Select Country*').selectOption('Australia');
   await page.locator('form').getByRole('button', { name: 'Submit' }).click();
-  await page.getByRole('textbox', { name: 'Contact Number*' }).fill('04895623148');
-  await page.locator('form').getByRole('button', { name: 'Submit' }).click();
-  await page.getByRole('heading', { name: 'successfully submitted' }).click();
   await expect(page.locator('#success-msg')).toContainText('successfully submitted');
   await expect(page.locator('#success-msg')).toContainText('Congratulations. You have successfully submitted user registration form');
 });
@@ -60,9 +48,7 @@ test('Test Form Submission', async ({ page }) => {
 
 test('test @eCommerce', async ({ page }) => {
   await page.goto('https://practice.qabrains.com/ecommerce/login');
-  await page.getByRole('textbox', { name: 'Email*' }).click();
   await page.getByRole('textbox', { name: 'Email*' }).fill('test@qabrains.com');
-  await page.getByRole('textbox', { name: 'Password*' }).click();
   await page.getByRole('textbox', { name: 'Password*' }).fill('Password123');
   await page.getByRole('button', { name: 'Login' }).click();
   await page.getByRole('button', { name: 'Add to cart' }).first().click();
